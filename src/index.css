@@ -1,0 +1,58 @@
+@import "../styles/globals.css";
+
+/* Clean flat design variables */
+:root {
+  --primary-hover: oklch(0.25 0.02 280);
+  --secondary-hover: oklch(0.95 0 0);
+  --accent-hover: oklch(0.95 0 0);
+}
+
+.dark {
+  --primary-hover: oklch(0.85 0.02 280);
+  --secondary-hover: oklch(0.25 0 0);
+  --accent-hover: oklch(0.25 0 0);
+}
+
+@layer base {
+  body {
+    font-family: "Geist", "Inter", system-ui, -apple-system, sans-serif;
+    font-feature-settings: "cv11", "ss01";
+    font-optical-sizing: auto;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Utility animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+/* Glass morphism utilities */
+.glass {
+  background: hsl(var(--background) / 0.8);
+  backdrop-filter: blur(24px);
+}
+
+/* Flat container with clean border */
+.flat-container {
+  position: relative;
+  padding: 0.25rem;
+  border-radius: 0.75rem;
+  border: 2px solid hsl(var(--border));
+  background: hsl(var(--card));
+  box-shadow: 0 4px 12px hsl(var(--foreground) / 0.1);
+}
